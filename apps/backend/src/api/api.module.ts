@@ -59,6 +59,7 @@ import { OauthProvider } from '@gitroom/backend/services/auth/providers/oauth.pr
 import { StripeController } from '@gitroom/backend/api/routes/stripe.controller';
 import { AutopilotController } from '@gitroom/backend/api/routes/autopilot.controller';
 import { AutopilotService } from '@gitroom/backend/services/autopilot/autopilot.service';
+import { AutopilotCronService } from '@gitroom/backend/services/autopilot/autopilot.cron.service';
 
 const authenticatedController = [
   AutopilotController,
@@ -131,6 +132,7 @@ const authenticatedController = [
     WalletProvider,
     OauthProvider,
     AutopilotService,
+    AutopilotCronService,
   ],
   get exports() {
     return [...this.imports, ...this.providers];

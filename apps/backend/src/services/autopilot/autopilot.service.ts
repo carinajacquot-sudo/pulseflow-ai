@@ -1,6 +1,12 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '@gitroom/nestjs-libraries/database/prisma/prisma.service';
 import * as crypto from 'crypto';
+import * as fs from 'fs/promises';
+import * as path from 'path';
+import { execFile } from 'child_process';
+import { promisify } from 'util';
+
+const execFileAsync = promisify(execFile);
 
 export interface UpsertBrandDto {
   brandName: string;
@@ -911,6 +917,96 @@ export class AutopilotService {
       projectId: project.id,
       message: 'Rendu vidéo Runway déclenché avec votre clé BYOK.',
     };
+  }
+
+  async assembleVideoMp4(organizationId: string, projectId: string) {
+    const project = await this.prisma.videoProject.findFirst({
+      where: { id: projectId, organizationId },
+    });
+    if (!project) throw new NotFoundException('Projet vidéo introuvable.');
+
+    const outDir = path.join(
+      process.env.UPLOAD_DIRECTORY || '/tmp/pulseflow-renders',
+      organizationId
+    );
+    await fs.mkdir(outDir, { recursive: true });
+
+    const srtPath = path.join(outDir, `${project.id}.srt`);
+    const audioPath = path.join(outDir, `${project.id}.mp3`);
+    const outputMp4Path = path.join(outDir, `${project.id}.mp4`);
+
+    const srtContent =
+      project.subtitlesSrt ||
+      `1\n00:00:00,000 --> 00:00:05,000\n${project.title}\n`;
+    await fs.writeFile(srtPath, srtContent, 'utf8');
+
+    // Try generating voice via ElevenLabs if BYOK key exists
+    let hasAudio = false;
+    const voiceRes = await this.generateVoiceForVideo(organizationId, projectId);
+    if (voiceRes.status === 'READY' && 'audioDataUri' in voiceRes && voiceRes.audioDataUri) {
+      const base64 = voiceRes.audioDataUri.replace(/^data:audio\/mpeg;base64,/, '');
+      await fs.writeFile(audioPath, Buffer.from(base64, 'base64'));
+      hasAudio = true;
+    }
+
+    const duration = Math.max(5, Math.min(project.targetDuration || 30, 180));
+    const escapedSrt = srtPath.replace(/:/g, '\\:').replace(/'/g, "\\'");
+
+    const ffmpegArgs = hasAudio
+      ? [
+          '-y',
+          '-f',
+          'lavfi',
+          '-i',
+          `color=c=#1e1b4b:s=1080x1920:d=${duration}`,
+          '-i',
+          audioPath,
+          '-vf',
+          `subtitles='${escapedSrt}':force_style='Fontsize=18,PrimaryColour=&H00FFFFFF,Alignment=2,MarginV=120'`,
+          '-c:v',
+          'libx264',
+          '-pix_fmt',
+          'yuv420p',
+          '-c:a',
+          'aac',
+          '-shortest',
+          outputMp4Path,
+        ]
+      : [
+          '-y',
+          '-f',
+          'lavfi',
+          '-i',
+          `color=c=#1e1b4b:s=1080x1920:d=${duration}`,
+          '-vf',
+          `subtitles='${escapedSrt}':force_style='Fontsize=18,PrimaryColour=&H00FFFFFF,Alignment=2,MarginV=120'`,
+          '-c:v',
+          'libx264',
+          '-pix_fmt',
+          'yuv420p',
+          outputMp4Path,
+        ];
+
+    try {
+      await execFileAsync('ffmpeg', ffmpegArgs, { timeout: 120000 });
+      await this.prisma.videoProject.update({
+        where: { id: project.id },
+        data: { status: 'READY' },
+      });
+      return {
+        status: 'READY',
+        outputPath: outputMp4Path,
+        hasAudio,
+        message: 'Vidéo MP4 9:16 assemblée avec succès via FFmpeg.',
+      };
+    } catch (error) {
+      this.logger.warn(`FFmpeg assembly error: ${String(error)}`);
+      return {
+        status: 'FFMPEG_UNAVAILABLE',
+        message:
+          'FFmpeg n’est pas installé sur ce serveur ou a échoué. Installez ffmpeg dans votre conteneur Docker pour activer le rendu MP4.',
+      };
+    }
   }
 
   // ==========================================================================

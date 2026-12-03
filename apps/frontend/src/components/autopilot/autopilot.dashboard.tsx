@@ -243,6 +243,41 @@ export const AutopilotDashboard: FC = () => {
     }
   };
 
+  const handleAssembleMp4 = async (projectId: string) => {
+    setLoading(true);
+    try {
+      const res = await customFetch(
+        `/autopilot/video-factory/${projectId}/assemble-mp4`,
+        { method: 'POST' }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        await loadAll();
+        notify(data.message || 'Assemblage MP4 FFmpeg terminé.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRunAutopilotNow = async () => {
+    setLoading(true);
+    try {
+      const res = await customFetch('/autopilot/cron/run-now', {
+        method: 'POST',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        await loadAll();
+        notify(
+          `Cycle Full Autopilote exécuté (${data.processedBrands} marque(s) traitée(s)).`
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleRunOptimizer = async () => {
     setLoading(true);
     try {
@@ -330,6 +365,12 @@ export const AutopilotDashboard: FC = () => {
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
               Mode : {brand.autopilotMode}
             </span>
+            <button
+              onClick={handleRunAutopilotNow}
+              className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+            >
+              Lancer Autopilote
+            </button>
             {quotas && (
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                 Plan {quotas.tier} · {quotas.usage.connectedChannels} réseaux connectés
@@ -648,6 +689,12 @@ export const AutopilotDashboard: FC = () => {
                         className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold"
                       >
                         Rendu Vidéo (Runway)
+                      </button>
+                      <button
+                        onClick={() => handleAssembleMp4(v.id)}
+                        className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"
+                      >
+                        Assembler MP4 (FFmpeg)
                       </button>
                       <button
                         onClick={() => handleAdaptVideo(v.id)}

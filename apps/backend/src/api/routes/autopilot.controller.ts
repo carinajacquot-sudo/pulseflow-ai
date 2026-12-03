@@ -16,11 +16,15 @@ import {
   UpsertBrandDto,
   UpsertProviderKeyDto,
 } from '@gitroom/backend/services/autopilot/autopilot.service';
+import { AutopilotCronService } from '@gitroom/backend/services/autopilot/autopilot.cron.service';
 
 @ApiTags('AI Marketing Autopilot')
 @Controller('/autopilot')
 export class AutopilotController {
-  constructor(private readonly autopilotService: AutopilotService) {}
+  constructor(
+    private readonly autopilotService: AutopilotService,
+    private readonly autopilotCronService: AutopilotCronService
+  ) {}
 
   // 1. Brand Profile & Autopilot Mode
   @Get('/brand')
@@ -151,7 +155,21 @@ export class AutopilotController {
     return this.autopilotService.triggerVideoRender(org.id, id);
   }
 
-  // 8. SaaS Quotas & Plan Usage
+  @Post('/video-factory/:id/assemble-mp4')
+  async assembleMp4(
+    @GetOrgFromRequest() org: Organization,
+    @Param('id') id: string
+  ) {
+    return this.autopilotService.assembleVideoMp4(org.id, id);
+  }
+
+  // 8. Full Autopilot Cron Manual Trigger
+  @Post('/cron/run-now')
+  async runAutopilotNow(@GetOrgFromRequest() org: Organization) {
+    return this.autopilotCronService.runFullAutopilotCycle(org.id);
+  }
+
+  // 9. SaaS Quotas & Plan Usage
   @Get('/quotas')
   async getQuotas(@GetOrgFromRequest() org: Organization) {
     return this.autopilotService.getQuotas(org.id);
