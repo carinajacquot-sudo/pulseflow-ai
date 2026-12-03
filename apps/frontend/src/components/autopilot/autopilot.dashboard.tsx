@@ -343,6 +343,31 @@ export const AutopilotDashboard: FC = () => {
     notify(`Clé ${provider.toUpperCase()} supprimée.`);
   };
 
+  const handleWhopCheckout = async (plan: 'starter' | 'pro' | 'business') => {
+    setLoading(true);
+    try {
+      const res = await customFetch('/whop/checkout', {
+        method: 'POST',
+        body: JSON.stringify({ plan }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.purchaseUrl) {
+          window.open(data.purchaseUrl, '_blank', 'noopener,noreferrer');
+          notify(`Checkout Whop ouvert pour le plan ${plan.toUpperCase()}.`);
+        }
+      } else {
+        const err = await res.json().catch(() => ({}));
+        notify(
+          err.message ||
+            'Configurez WHOP_API_KEY et vos WHOP_PLAN_*_ID dans les variables d’environnement.'
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const latestPlan = plans[0];
   const filteredItems =
     latestPlan?.items?.filter(
@@ -923,16 +948,19 @@ export const AutopilotDashboard: FC = () => {
               <div className="grid grid-cols-1 gap-3 text-sm">
                 {[
                   {
+                    id: 'starter' as const,
                     name: 'Starter',
                     desc: 'Planification 30+ réseaux, calendrier Postiz et gestion médias.',
                     badge: 'Base',
                   },
                   {
+                    id: 'pro' as const,
                     name: 'Pro',
                     desc: 'Agent marketing autonome, planificateur 30 jours, usine vidéo IA + BYOK.',
                     badge: 'Populaire',
                   },
                   {
+                    id: 'business' as const,
                     name: 'Business / Agence',
                     desc: 'Mode Full Autopilote, A/B testing, veille tendances et multi-marques.',
                     badge: 'Agence',
@@ -940,15 +968,23 @@ export const AutopilotDashboard: FC = () => {
                 ].map((plan) => (
                   <div
                     key={plan.name}
-                    className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between"
+                    className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
                   >
                     <div>
-                      <div className="font-semibold text-slate-900">{plan.name}</div>
+                      <div className="font-semibold text-slate-900 flex items-center gap-2">
+                        {plan.name}
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                          {plan.badge}
+                        </span>
+                      </div>
                       <div className="text-xs text-slate-500 mt-1">{plan.desc}</div>
                     </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                      {plan.badge}
-                    </span>
+                    <button
+                      onClick={() => handleWhopCheckout(plan.id)}
+                      className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 transition"
+                    >
+                      S’abonner (Whop)
+                    </button>
                   </div>
                 ))}
               </div>

@@ -60,9 +60,15 @@ import { StripeController } from '@gitroom/backend/api/routes/stripe.controller'
 import { AutopilotController } from '@gitroom/backend/api/routes/autopilot.controller';
 import { AutopilotService } from '@gitroom/backend/services/autopilot/autopilot.service';
 import { AutopilotCronService } from '@gitroom/backend/services/autopilot/autopilot.cron.service';
+import {
+  WhopBillingController,
+  WhopWebhookController,
+} from '@gitroom/backend/api/routes/whop.controller';
+import { WhopService } from '@gitroom/backend/services/autopilot/whop.service';
 
 const authenticatedController = [
   AutopilotController,
+  WhopBillingController,
   UsersController,
   AnalyticsController,
   IntegrationsController,
@@ -98,6 +104,7 @@ const authenticatedController = [
         RootController,
         PaymentController,
         StripeController,
+        WhopWebhookController,
         AuthController,
         PublicController,
         MonitorController,
@@ -133,6 +140,7 @@ const authenticatedController = [
     OauthProvider,
     AutopilotService,
     AutopilotCronService,
+    WhopService,
   ],
   get exports() {
     return [...this.imports, ...this.providers];
