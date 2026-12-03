@@ -375,34 +375,34 @@ export const AutopilotDashboard: FC = () => {
     ) || [];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col gap-6">
-        {/* Top Bar — PulseFlow AI */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="min-h-screen bg-[#0E0E0E] text-white">
+      <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col gap-6">
+        {/* Top Bar — Native Postiz Dark Theme */}
+        <div className="bg-[#1A1919] border border-white/10 rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-4">
             <PulseFlowLogo />
-            <div className="h-8 w-px bg-slate-200 hidden md:block" />
-            <p className="text-sm text-slate-500 hidden md:block">
-              Stratégie autonome · Calendrier 30j · Usine Vidéo IA · BYOK
+            <div className="h-8 w-px bg-white/10 hidden md:block" />
+            <p className="text-sm text-white/60 hidden md:block">
+              Stratégie autonome · Calendrier 30j · Usine Vidéo IA · Whop & BYOK
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#612BD3]/20 text-purple-300 border border-[#612BD3]/40">
               Mode : {brand.autopilotMode}
             </span>
             <button
               onClick={handleRunAutopilotNow}
-              className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#612BD3] hover:bg-[#7236f1] text-white transition"
             >
               Lancer Autopilote
             </button>
             {quotas && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-white/80 border border-white/10">
                 Plan {quotas.tier} · {quotas.usage.connectedChannels} réseaux connectés
               </span>
             )}
             {loading && (
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200 animate-pulse">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30 animate-pulse">
                 Traitement IA...
               </span>
             )}
@@ -432,37 +432,37 @@ export const AutopilotDashboard: FC = () => {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm"
+                className="bg-[#1A1919] border border-white/10 rounded-xl p-4"
               >
-                <div className="text-xs font-medium text-slate-500">{stat.label}</div>
-                <div className="text-xl font-bold text-slate-900 mt-1">{stat.val}</div>
+                <div className="text-xs font-medium text-white/50">{stat.label}</div>
+                <div className="text-xl font-bold text-white mt-1">{stat.val}</div>
               </div>
             ))}
           </div>
         )}
 
         {statusMsg && (
-          <div className="px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium shadow-sm">
+          <div className="px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-medium">
             {statusMsg}
           </div>
         )}
 
         {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm w-fit">
+        <div className="flex flex-wrap gap-2 bg-[#1A1919] p-1.5 rounded-xl border border-white/10 w-fit">
           {[
             { id: 'strategy', label: '1. Stratégie & Marque' },
             { id: 'planner', label: '2. Planificateur 30 Jours' },
             { id: 'video', label: '3. Usine Vidéo IA' },
             { id: 'optimizer', label: '4. Optimisation & A/B' },
-            { id: 'byok', label: '5. Clés BYOK & Offres' },
+            { id: 'byok', label: '5. Clés BYOK & Whop' },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as TabKey)}
               className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                 activeTab === tab.id
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-[#612BD3] text-white'
+                  : 'text-white/60 hover:bg-white/5 hover:text-white'
               }`}
             >
               {tab.label}
@@ -475,32 +475,32 @@ export const AutopilotDashboard: FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <form
               onSubmit={handleSaveBrand}
-              className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
+              className="bg-[#1A1919] border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
             >
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-white">
                   Profil de marque & Autopilote
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-white/50 mt-0.5">
                   Configurez votre marque pour que l’agent construise votre stratégie.
                 </p>
               </div>
               <input
-                className="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Nom de la marque (ex: PulseFlow AI)"
                 value={brand.brandName}
                 onChange={(e) => setBrand({ ...brand, brandName: e.target.value })}
                 required
               />
               <input
-                className="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Secteur d'activité (ex: SaaS B2B, Coaching, E-commerce)"
                 value={brand.industry}
                 onChange={(e) => setBrand({ ...brand, industry: e.target.value })}
                 required
               />
               <input
-                className="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Audience cible (ex: Fondateurs, créateurs & PME)"
                 value={brand.targetAudience}
                 onChange={(e) =>
@@ -510,7 +510,7 @@ export const AutopilotDashboard: FC = () => {
               />
               <div className="grid grid-cols-2 gap-3">
                 <select
-                  className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   value={brand.autopilotMode}
                   onChange={(e) =>
                     setBrand({
@@ -527,7 +527,7 @@ export const AutopilotDashboard: FC = () => {
                   type="number"
                   min={1}
                   max={30}
-                  className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   value={brand.postsPerWeek}
                   onChange={(e) =>
                     setBrand({ ...brand, postsPerWeek: Number(e.target.value) })
@@ -538,43 +538,43 @@ export const AutopilotDashboard: FC = () => {
               <div className="flex gap-3 pt-1">
                 <button
                   type="submit"
-                  className="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition"
+                  className="px-4 py-2.5 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-sm font-medium shadow-sm transition"
                 >
                   Enregistrer la marque
                 </button>
                 <button
                   type="button"
                   onClick={handleGenerateStrategy}
-                  className="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium shadow-sm transition"
+                  className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium shadow-sm transition"
                 >
                   Générer la stratégie IA
                 </button>
               </div>
             </form>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-              <h2 className="text-lg font-semibold text-slate-900">
+            <div className="bg-[#1A1919] border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <h2 className="text-lg font-semibold text-white">
                 Stratégie Marketing Active
               </h2>
               {strategies[0] ? (
                 <div className="flex flex-col gap-3 text-sm">
-                  <div className="font-semibold text-indigo-700 text-base">
+                  <div className="font-semibold text-purple-300 text-base">
                     {strategies[0].title}
                   </div>
-                  <p className="text-slate-600 leading-relaxed">
+                  <p className="text-white/70 leading-relaxed">
                     {strategies[0].summary}
                   </p>
                   <div className="grid grid-cols-2 gap-3 mt-2">
                     {strategies[0].pillars?.map((p: any, i: number) => (
                       <div
                         key={i}
-                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200"
+                        className="p-3.5 rounded-xl bg-[#0E0E0E] border border-white/10"
                       >
-                        <div className="font-semibold text-slate-900">
+                        <div className="font-semibold text-white">
                           {p.name}{' '}
-                          <span className="text-indigo-600">({p.percentage}%)</span>
+                          <span className="text-purple-400">({p.percentage}%)</span>
                         </div>
-                        <div className="text-xs text-slate-500 mt-1">
+                        <div className="text-xs text-white/50 mt-1">
                           {p.description}
                         </div>
                       </div>
@@ -582,7 +582,7 @@ export const AutopilotDashboard: FC = () => {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-white/50">
                   Enregistrez votre profil de marque puis cliquez sur « Générer la stratégie IA ».
                 </p>
               )}
@@ -593,7 +593,7 @@ export const AutopilotDashboard: FC = () => {
         {/* TAB 2: 30-DAY PLANNER */}
         {activeTab === 'planner' && (
           <div className="flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[#1A1919] border border-white/10 rounded-2xl p-4 shadow-sm">
               <div className="flex items-center gap-2">
                 {['all', 'tiktok', 'instagram', 'youtube', 'linkedin'].map((p) => (
                   <button
@@ -602,7 +602,7 @@ export const AutopilotDashboard: FC = () => {
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase transition ${
                       platformFilter === p
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                        : 'bg-white/5 text-white/70 hover:bg-slate-200'
                     }`}
                   >
                     {p}
@@ -611,7 +611,7 @@ export const AutopilotDashboard: FC = () => {
               </div>
               <button
                 onClick={handleGenerate30Days}
-                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm"
+                className="px-4 py-2 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-sm font-medium shadow-sm"
               >
                 Générer un calendrier de 30 jours
               </button>
@@ -621,22 +621,22 @@ export const AutopilotDashboard: FC = () => {
               {filteredItems.map((item: any) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-3"
+                  className="bg-[#1A1919] border border-white/10 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs text-slate-500">
+                    <div className="flex items-center justify-between text-xs text-white/50">
                       <span className="font-semibold">Jour {item.dayNumber}</span>
-                      <span className="uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">
+                      <span className="uppercase px-2.5 py-0.5 rounded-full bg-[#612BD3]/20 text-purple-300 font-semibold">
                         {item.platform} · {item.format}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-sm text-slate-900 mt-2.5">
+                    <h3 className="font-semibold text-sm text-white mt-2.5">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p className="text-xs text-white/70 mt-1.5 leading-relaxed">
                       {item.hook}
                     </p>
-                    <p className="text-xs text-indigo-600 font-medium mt-2">
+                    <p className="text-xs text-purple-400 font-medium mt-2">
                       {item.hashtags}
                     </p>
                   </div>
@@ -645,8 +645,8 @@ export const AutopilotDashboard: FC = () => {
                     disabled={item.status === 'SCHEDULED'}
                     className={`w-full py-2 rounded-lg text-xs font-semibold transition ${
                       item.status === 'SCHEDULED'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 cursor-default'
-                        : 'bg-slate-900 hover:bg-indigo-600 text-white'
+                        ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-default'
+                        : 'bg-white/10 hover:bg-[#612BD3] text-white'
                     }`}
                   >
                     {item.status === 'SCHEDULED'
@@ -664,10 +664,10 @@ export const AutopilotDashboard: FC = () => {
           <div className="flex flex-col gap-6">
             <form
               onSubmit={handleCreateVideo}
-              className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row gap-3"
+              className="bg-[#1A1919] border border-white/10 rounded-2xl p-5 shadow-sm flex flex-col md:flex-row gap-3"
             >
               <input
-                className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="flex-1 bg-[#0E0E0E] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 placeholder="Votre idée vidéo (ex: 3 stratégies IA pour générer des clients en automatique)"
                 value={videoIdea}
                 onChange={(e) => setVideoIdea(e.target.value)}
@@ -677,13 +677,13 @@ export const AutopilotDashboard: FC = () => {
                 type="number"
                 min={15}
                 max={180}
-                className="w-28 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm"
+                className="w-28 bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2.5 text-sm"
                 value={videoDuration}
                 onChange={(e) => setVideoDuration(Number(e.target.value))}
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm"
+                className="px-5 py-2.5 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-sm font-medium shadow-sm"
               >
                 Créer Script & Storyboard
               </button>
@@ -693,25 +693,25 @@ export const AutopilotDashboard: FC = () => {
               {videos.map((v: any) => (
                 <div
                   key={v.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
+                  className="bg-[#1A1919] border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h3 className="font-bold text-base text-slate-900">{v.title}</h3>
-                      <span className="text-xs text-slate-500">
+                      <h3 className="font-bold text-base text-white">{v.title}</h3>
+                      <span className="text-xs text-white/50">
                         {v.targetDuration}s · {v.aspectRatio} · Statut : {v.status}
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <button
                         onClick={() => handleGenerateVoice(v.id)}
-                        className="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold"
+                        className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-white/90 text-xs font-semibold"
                       >
                         Voix Off (ElevenLabs)
                       </button>
                       <button
                         onClick={() => handleRenderVideo(v.id)}
-                        className="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold"
+                        className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold"
                       >
                         Rendu Vidéo (Runway)
                       </button>
@@ -723,7 +723,7 @@ export const AutopilotDashboard: FC = () => {
                       </button>
                       <button
                         onClick={() => handleAdaptVideo(v.id)}
-                        className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-xs font-semibold"
                       >
                         Adapter Multi-Formats
                       </button>
@@ -743,13 +743,13 @@ export const AutopilotDashboard: FC = () => {
                     {v.storyboard?.map((s: any) => (
                       <div
                         key={s.scene}
-                        className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs"
+                        className="p-3.5 rounded-xl bg-[#0E0E0E] border border-white/10 text-xs"
                       >
-                        <div className="font-semibold text-indigo-700">
+                        <div className="font-semibold text-purple-300">
                           Scène {s.scene} ({s.duration}s)
                         </div>
-                        <div className="text-slate-700 mt-1">{s.visual}</div>
-                        <div className="text-slate-500 italic mt-1.5">
+                        <div className="text-white/80 mt-1">{s.visual}</div>
+                        <div className="text-white/50 italic mt-1.5">
                           « {s.narration} »
                         </div>
                       </div>
@@ -757,26 +757,26 @@ export const AutopilotDashboard: FC = () => {
                   </div>
 
                   {v.adaptations && (
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-slate-200 pt-4 text-xs">
-                      <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100">
-                        <div className="font-semibold text-indigo-900">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 border-t border-white/10 pt-4 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#612BD3]/15 border border-[#612BD3]/30">
+                        <div className="font-semibold text-purple-300">
                           TikTok / Reels / Shorts
                         </div>
-                        <p className="text-slate-700 mt-1">
+                        <p className="text-white/80 mt-1">
                           {v.adaptations.tiktok?.caption}
                         </p>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-sky-50/60 border border-sky-100">
-                        <div className="font-semibold text-sky-900">Post LinkedIn</div>
-                        <p className="text-slate-700 mt-1 whitespace-pre-line">
+                      <div className="p-3.5 rounded-xl bg-blue-900/20 border border-blue-500/20">
+                        <div className="font-semibold text-blue-300">Post LinkedIn</div>
+                        <p className="text-white/80 mt-1 whitespace-pre-line">
                           {v.adaptations.linkedinPost?.copy}
                         </p>
                       </div>
-                      <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
-                        <div className="font-semibold text-emerald-900">
+                      <div className="p-3.5 rounded-xl bg-emerald-900/20 border border-emerald-500/20">
+                        <div className="font-semibold text-emerald-300">
                           Carrousel (5 slides)
                         </div>
-                        <ul className="list-disc pl-4 mt-1 text-slate-700">
+                        <ul className="list-disc pl-4 mt-1 text-white/80">
                           {v.adaptations.carousel?.slides?.map(
                             (sl: string, idx: number) => (
                               <li key={idx}>{sl}</li>
@@ -796,18 +796,18 @@ export const AutopilotDashboard: FC = () => {
         {activeTab === 'optimizer' && (
           <div className="flex flex-col gap-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex items-center justify-between">
+              <div className="bg-[#1A1919] border border-white/10 rounded-2xl p-5 shadow-sm flex items-center justify-between">
                 <div>
-                  <h2 className="font-semibold text-slate-900">
+                  <h2 className="font-semibold text-white">
                     Agent d’optimisation & Veille
                   </h2>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <p className="text-xs text-white/50 mt-1">
                     Détecte les formats gagnants et tendances de votre niche.
                   </p>
                 </div>
                 <button
                   onClick={handleRunOptimizer}
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium"
+                  className="px-4 py-2 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-sm font-medium"
                 >
                   Lancer l’analyse IA
                 </button>
@@ -815,17 +815,17 @@ export const AutopilotDashboard: FC = () => {
 
               <form
                 onSubmit={handleCreateAbTest}
-                className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex gap-2"
+                className="bg-[#1A1919] border border-white/10 rounded-2xl p-5 shadow-sm flex gap-2"
               >
                 <input
-                  className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm"
+                  className="flex-1 bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2 text-sm"
                   placeholder="Sujet pour A/B Test..."
                   value={abTopic}
                   onChange={(e) => setAbTopic(e.target.value)}
                   required
                 />
                 <select
-                  className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm"
+                  className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2 text-sm"
                   value={abPlatform}
                   onChange={(e) => setAbPlatform(e.target.value)}
                 >
@@ -835,7 +835,7 @@ export const AutopilotDashboard: FC = () => {
                 </select>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium"
+                  className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium"
                 >
                   Créer A/B
                 </button>
@@ -846,20 +846,20 @@ export const AutopilotDashboard: FC = () => {
               {insights.map((ins: any) => (
                 <div
                   key={ins.id}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-2"
+                  className="bg-[#1A1919] border border-white/10 rounded-2xl p-5 shadow-sm flex flex-col gap-2"
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="uppercase px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">
+                    <span className="uppercase px-2.5 py-0.5 rounded-full bg-[#612BD3]/20 text-purple-300 font-semibold">
                       {ins.type}
                     </span>
-                    <span className="text-emerald-700 font-bold">
+                    <span className="text-emerald-400 font-bold">
                       Impact : {ins.impactScore}/100
                     </span>
                   </div>
-                  <h3 className="font-semibold text-sm text-slate-900">
+                  <h3 className="font-semibold text-sm text-white">
                     {ins.title}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-white/70 leading-relaxed">
                     {ins.description}
                   </p>
                 </div>
@@ -871,19 +871,19 @@ export const AutopilotDashboard: FC = () => {
         {/* TAB 5: BYOK & SAAS PLANS */}
         {activeTab === 'byok' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+            <div className="bg-[#1A1919] border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
               <div>
-                <h2 className="text-lg font-semibold text-slate-900">
+                <h2 className="text-lg font-semibold text-white">
                   Clés API Personnelles (BYOK — AES-256)
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-white/50 mt-0.5">
                   Connectez vos propres comptes IA pour payer vos générations au prix coûtant.
                 </p>
               </div>
               <form onSubmit={handleSaveKey} className="flex flex-col gap-3">
                 <div className="grid grid-cols-2 gap-3">
                   <select
-                    className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm"
+                    className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2.5 text-sm"
                     value={newProvider}
                     onChange={(e) => setNewProvider(e.target.value)}
                   >
@@ -894,7 +894,7 @@ export const AutopilotDashboard: FC = () => {
                     <option value="heygen">HeyGen (Avatars)</option>
                   </select>
                   <input
-                    className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-sm"
+                    className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3 py-2.5 text-sm"
                     placeholder="Libellé"
                     value={newLabel}
                     onChange={(e) => setNewLabel(e.target.value)}
@@ -902,7 +902,7 @@ export const AutopilotDashboard: FC = () => {
                 </div>
                 <input
                   type="password"
-                  className="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm"
+                  className="bg-[#0E0E0E] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm"
                   placeholder="Collez votre clé API secrète..."
                   value={newApiKey}
                   onChange={(e) => setNewApiKey(e.target.value)}
@@ -910,7 +910,7 @@ export const AutopilotDashboard: FC = () => {
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium w-fit shadow-sm"
+                  className="px-4 py-2.5 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-sm font-medium w-fit shadow-sm"
                 >
                   Enregistrer la clé
                 </button>
@@ -920,13 +920,13 @@ export const AutopilotDashboard: FC = () => {
                 {keys.map((k: any) => (
                   <div
                     key={k.id}
-                    className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm"
+                    className="flex items-center justify-between p-3.5 rounded-xl bg-[#0E0E0E] border border-white/10 text-sm"
                   >
                     <div>
-                      <span className="font-semibold uppercase text-slate-900">
+                      <span className="font-semibold uppercase text-white">
                         {k.provider}
                       </span>{' '}
-                      <span className="text-slate-500 text-xs">
+                      <span className="text-white/50 text-xs">
                         ({k.keyPreview})
                       </span>
                     </div>
@@ -941,8 +941,8 @@ export const AutopilotDashboard: FC = () => {
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-              <h2 className="text-lg font-semibold text-slate-900">
+            <div className="bg-[#1A1919] border border-white/10 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+              <h2 className="text-lg font-semibold text-white">
                 Offres PulseFlow AI
               </h2>
               <div className="grid grid-cols-1 gap-3 text-sm">
@@ -968,20 +968,20 @@ export const AutopilotDashboard: FC = () => {
                 ].map((plan) => (
                   <div
                     key={plan.name}
-                    className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3"
+                    className="p-4 rounded-xl bg-[#0E0E0E] border border-white/10 flex items-center justify-between gap-3"
                   >
                     <div>
-                      <div className="font-semibold text-slate-900 flex items-center gap-2">
+                      <div className="font-semibold text-white flex items-center gap-2">
                         {plan.name}
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#612BD3]/20 text-purple-300 border border-indigo-200">
                           {plan.badge}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-500 mt-1">{plan.desc}</div>
+                      <div className="text-xs text-white/50 mt-1">{plan.desc}</div>
                     </div>
                     <button
                       onClick={() => handleWhopCheckout(plan.id)}
-                      className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 transition"
+                      className="px-3.5 py-2 rounded-lg bg-[#612BD3] hover:bg-[#7236f1] text-white text-xs font-semibold shrink-0 transition"
                     >
                       S’abonner (Whop)
                     </button>

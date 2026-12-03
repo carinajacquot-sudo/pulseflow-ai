@@ -29,10 +29,10 @@ export const PulseFlowLogo: FC<{ className?: string }> = ({ className = '' }) =>
       </svg>
     </div>
     <div className="flex flex-col leading-none">
-      <span className="text-lg font-bold tracking-tight text-slate-900">
-        PulseFlow <span className="text-indigo-600">AI</span>
+      <span className="text-lg font-bold tracking-tight text-white">
+        PulseFlow <span className="text-purple-400">AI</span>
       </span>
-      <span className="text-[11px] font-medium text-slate-500">
+      <span className="text-[11px] font-medium text-white/50">
         Marketing Autopilot
       </span>
     </div>
